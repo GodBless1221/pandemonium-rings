@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PANDEMONIUM RINGS</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --accent: #6D8787;
+            --text: #e8e8e8;
+            --text-muted: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .nav-logo {
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 400;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.5;
+        }
+
+        .nav-links a.active {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 10, 10, 0.4) 0%,
+                rgba(10, 10, 10, 0.6) 50%,
+                rgba(10, 10, 10, 0.9) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            padding: 0 3%;
+        }
+
+        .hero-title {
+            font-size: clamp(48px, 12vw, 180px);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            text-align: center;
+            line-height: 0.9;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 3;
+        }
+
+        .hero-scroll span {
+            width: 1px;
+            height: 40px;
+            background: var(--text-muted);
+            animation: scrollLine 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollLine {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+
+        /* GALLERY */
+        .gallery {
+            padding: 5% 3%;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #222;
+        }
+
+        .gallery-title {
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .gallery-count {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 10px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(0.97);
+        }
+
+        /* Grid positions */
+        .gallery-item:nth-child(1) { grid-column: span 5; aspect-ratio: 4/5; }
+        .gallery-item:nth-child(2) { grid-column: span 4; aspect-ratio: 4/5; }
+        .gallery-item:nth-child(3) { grid-column: span 3; aspect-ratio: 3/4; }
+        .gallery-item:nth-child(4) { grid-column: span 6; aspect-ratio: 16/10; }
+        .gallery-item:nth-child(5) { grid-column: span 6; aspect-ratio: 16/10; }
+        .gallery-item:nth-child(6) { grid-column: span 4; aspect-ratio: 1/1; }
+        .gallery-item:nth-child(7) { grid-column: span 4; aspect-ratio: 1/1; }
+        .gallery-item:nth-child(8) { grid-column: span 4; aspect-ratio: 1/1; }
+        .gallery-item:nth-child(9) { grid-column: span 7; aspect-ratio: 16/9; }
+        .gallery-item:nth-child(10) { grid-column: span 5; aspect-ratio: 4/5; }
+        .gallery-item:nth-child(11) { grid-column: span 3; aspect-ratio: 3/4; }
+        .gallery-item:nth-child(12) { grid-column: span 5; aspect-ratio: 4/5; }
+        .gallery-item:nth-child(13) { grid-column: span 4; aspect-ratio: 1/1; }
+        .gallery-item:nth-child(14) { grid-column: span 6; aspect-ratio: 16/10; }
+        .gallery-item:nth-child(15) { grid-column: span 6; aspect-ratio: 16/10; }
+
+        /* Stagger */
+        .gallery-item:nth-child(1) { transition-delay: 0s; }
+        .gallery-item:nth-child(2) { transition-delay: 0.05s; }
+        .gallery-item:nth-child(3) { transition-delay: 0.1s; }
+        .gallery-item:nth-child(4) { transition-delay: 0.15s; }
+        .gallery-item:nth-child(5) { transition-delay: 0.2s; }
+        .gallery-item:nth-child(6) { transition-delay: 0.25s; }
+        .gallery-item:nth-child(7) { transition-delay: 0.3s; }
+        .gallery-item:nth-child(8) { transition-delay: 0.35s; }
+        .gallery-item:nth-child(9) { transition-delay: 0.4s; }
+        .gallery-item:nth-child(10) { transition-delay: 0.45s; }
+        .gallery-item:nth-child(11) { transition-delay: 0.5s; }
+        .gallery-item:nth-child(12) { transition-delay: 0.55s; }
+        .gallery-item:nth-child(13) { transition-delay: 0.6s; }
+        .gallery-item:nth-child(14) { transition-delay: 0.65s; }
+        .gallery-item:nth-child(15) { transition-delay: 0.7s; }
+
+        /* ABOUT */
+        .about {
+            padding: 8% 3%;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 10px;
+        }
+
+        .about-label {
+            grid-column: 1 / span 2;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .about-content {
+            grid-column: 4 / span 6;
+        }
+
+        .about-text {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 1.5em;
+        }
+
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+
+        .about-text.highlight {
+            color: var(--text);
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 40px 3%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #222;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-title {
+                font-size: clamp(36px, 15vw, 80px);
+            }
+
+            .gallery {
+                padding: 10% 2%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 6px;
+            }
+
+            .gallery-item:nth-child(1) { grid-column: span 4; }
+            .gallery-item:nth-child(2) { grid-column: span 2; }
+            .gallery-item:nth-child(3) { grid-column: span 3; }
+            .gallery-item:nth-child(4) { grid-column: span 3; }
+            .gallery-item:nth-child(5) { grid-column: span 6; }
+            .gallery-item:nth-child(6) { grid-column: span 3; }
+            .gallery-item:nth-child(7) { grid-column: span 3; }
+            .gallery-item:nth-child(8) { grid-column: span 6; }
+            .gallery-item:nth-child(9) { grid-column: span 4; }
+            .gallery-item:nth-child(10) { grid-column: span 2; }
+            .gallery-item:nth-child(11) { grid-column: span 3; }
+            .gallery-item:nth-child(12) { grid-column: span 3; }
+            .gallery-item:nth-child(13) { grid-column: span 6; }
+            .gallery-item:nth-child(14) { grid-column: span 3; }
+            .gallery-item:nth-child(15) { grid-column: span 3; }
+
+            .about {
+                padding: 15% 5%;
+                display: block;
+            }
+
+            .about-label {
+                margin-bottom: 20px;
+            }
+
+            .about-content {
+                max-width: 100%;
+            }
+
+            .footer {
+                padding: 30px 5%;
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAV -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">Pandemonium</a>
+        <ul class="nav-links">
+            <li><a href="#gallery" class="active">Rings</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <video class="hero-video" autoplay muted loop playsinline>
+            <source src="photos/7986673786184060625.MP4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Pandemonium</h1>
+        </div>
+        <div class="hero-scroll">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-header">
+            <span class="gallery-title">Selected works</span>
+            <span class="gallery-count">15 pieces</span>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="photos/IMG_5658.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5659.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5661.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5662.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5663.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5664.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5665.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5769.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5770.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5771.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5772.JPG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5787.PNG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5788.PNG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5789.PNG" alt="Ring" loading="lazy"></div>
+            <div class="gallery-item"><img src="photos/IMG_5790.PNG" alt="Ring" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <span class="about-label">About</span>
+        <div class="about-content">
+            <p class="about-text highlight">Pandemonium — это кольца, сделанные руками, а не конвейером.</p>
+            <p class="about-text">Металл, форма и вес имеют значение. Каждое кольцо — след процесса, а не идеальной поверхности.</p>
+            <p class="about-text">Мы работаем с грубой эстетикой и несовершенством. Нас интересует не украшение, а ощущение. Не тренд, а характер. Не копия, а объект.</p>
+            <p class="about-text highlight">Pandemonium — это форма хаоса, застывшая в металле.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span>Pandemonium © 2025</span>
+        <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">Telegram</a>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Nav active state
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        function updateNav() {
+            const scrollY = window.scrollY + 150;
+            sections.forEach(section => {
+                const top = section.offsetTop;
+                const height = section.offsetHeight;
+                const id = section.getAttribute('id');
+                if (scrollY >= top && scrollY < top + height) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                observer.observe(item);
+            });
+            window.addEventListener('scroll', updateNav, { passive: true });
+        });
+    </script>
+</body>
+</html>
